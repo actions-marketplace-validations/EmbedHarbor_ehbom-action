@@ -121,6 +121,12 @@ Each invocation downloads the matching [ehbom v0.1.1 archive](https://github.com
 
 Which SBOM revision did a product version capture? [Explore the release inventory workflow](https://embedharbor.com/solutions/sbom-lifecycle-management/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=action_teams). The action runs independently and keeps the SBOM on the runner.
 
+### From a passing check to a release decision
+
+A pull request can pass validation while the release folder contains the wrong inventory. [Check the firmware and SBOM against a delivery manifest](https://embedharbor.com/resources/use-cases/verify-firmware-sbom-pair/?utm_source=github&utm_medium=referral&utm_campaign=release_review&utm_content=action_pair) or [try swapping the inventory locally](https://github.com/EmbedHarbor/.github/tree/main/examples/firmware-sbom/).
+
+For a release review, [compare the evidence available at two dates](https://embedharbor.com/resources/use-cases/reconstruct-release-evidence/?utm_source=github&utm_medium=referral&utm_campaign=release_review&utm_content=action_evidence). These are separate review steps. The Action checks the supplied SBOM on the runner and does not sign the release, upload the files or approve shipment.
+
 ## Contribute
 
 Use a synthetic example for [issues](https://github.com/EmbedHarbor/ehbom-action/issues) and tests. Run `python3 -B -m unittest discover -s tests -v` from the checkout. Set `TEST_RELEASE_DIRECTORY` to the directory containing the matching CLI archive for the additional offline integration test. See [release verification](RELEASING.md) for the full procedure.
